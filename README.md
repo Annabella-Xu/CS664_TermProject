@@ -1,65 +1,146 @@
-# CS664_TermProject
-A Python museum stealth game featuring intelligent guards, A* pathfinding, and probabilistic player tracking.
+# Museum Heist with an Intelligent Guard
 
-## Project scope
+A realtime, grid-based stealth game built with Python and Pygame. Collect the
+treasure chest and reach the exit while avoiding a guard. The game combines
+random mazes, a limited player view, a guard flashlight, distance-based footsteps
+and nearby treasure-light cues.
 
-We plan to build a turn-based 2D museum stealth game in Python. The player collects an artifact and escapes while a guard searches using limited vision and sound observations. The initial scope is one player, one guard, and a small grid map. The guard must never read the player's hidden position directly.
+The interactive guard uses seeded patrol, greedy pursuit of a visible player,
+and brief investigation of the last seen position. Its policy receives
+restricted observations rather than the player's hidden position.
 
-## Team responsibilities
+## Installation and Running
 
-The roles below define the proposed two-person split. Member A and Member B are role labels; individual names will be assigned by the team.
+Requires **Python 3.10 or later**. Pygame 2.6.1 is listed in
+[requirements.txt](requirements.txt). Run these commands from the repository root.
 
-| Area | Member A — Game environment and perception | Member B — Guard AI and evaluation |
-| --- | --- | --- |
-| Core implementation | Map loading, player movement, collisions, artifact collection, escape and capture rules, and turn execution | A* navigation, guard state machine, probabilistic player-location tracking, and action selection |
-| Perception and decisions | Generate legal visual and sound observations, including wall occlusion | Consume observations to patrol, chase, investigate, and search |
-| Visualization | Pygame interface, controls, map rendering, and debug overlays | Supply guard state, target, planned path, and belief data for the overlays |
-| Testing | Movement, terminal rules, vision, sound, and observation boundaries | Pathfinding, belief normalization, state transitions, and guard policies |
-| Evaluation | Create test maps and help validate automated player scenarios | Implement baseline comparisons, batch experiments, metrics, and charts |
-| Documentation | Draft environment, sensing, interface, and gameplay sections | Draft algorithms, belief model, experimental design, and results sections |
+### macOS / Linux
 
-### File ownership
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m src
+```
 
-The following is the planned structure; these modules have not yet been implemented.
+### Windows (PowerShell)
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m src
+```
+
+In the current Mac VS Code workspace, select **Run and Debug > Museum Heist:
+play (random maze)**. The included launch configurations use
+`.venv/bin/python`; use your environment's Python executable on other platforms.
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| Hold arrow keys / WASD | Move in a cardinal direction |
+| Press Shift | Toggle sneak / walk |
+| Hold Option (Alt) + a direction | Run; release Option/Alt to restore sneak/walk |
+| P | Pause / resume |
+| H | Open / close help; help pauses the game |
+| V | Mute / unmute footsteps; visual cues remain |
+| R | Retry the same layout and reset the guard and clock |
+| M | Generate a fresh maze at the current level number |
+| N | After escape, advance to a new randomized level |
+| F1 | Toggle local flashlight debug outlines |
+| F2 | Toggle policy debug information |
+| Escape | Quit |
+
+On a Mac, **Option (⌥) is Alt**. The guard keeps moving when the player is idle.
+Losing window focus automatically pauses the game and clears held movement
+keys. Press **P** to resume. Retrying or changing maps also clears held keys.
+
+## Gameplay
+
+- **Objective:** enter the gold chest's cell to collect it, then reach the cyan
+  exit. Contact with the red guard causes capture. Being seen triggers a red
+  border and warning, rather than instant capture.
+- **Player view:** only the current cell and all eight neighboring cells are
+  visible. Previously visited terrain becomes dark again outside this ring.
+  Movement remains cardinal, including when running.
+- **Movement:** sneak is slow and silent; walk is faster and emits noise;
+  run is fastest and louder. Every move resolves one cell, so running cannot
+  skip walls, guards or objectives.
+- **Guard flashlight:** a forward 90-degree cone reaches up to five tiles.
+  Walls and corners block sight. Light entering the player's nearby view can
+  reveal an approaching beam while the guard itself is still hidden.
+- **Footsteps:** successful guard moves are audible within six traversable
+  floor steps. Nearby footsteps are louder, with east/west stereo bearing.
+  The sidebar also displays direction and loudness cues.
+- **Treasure glow:** a faint warm hint spreads up to four floor steps around
+  the chest, weakens around corners and stops at sealed walls. It tints nearby
+  visible floor without uncovering distant rooms.
+- **Random levels:** each new maze randomizes a 21×15 layout, walls, turns,
+  loops, and player/guard/chest/exit positions. Generation checks connectivity
+  and objective routes around the initial guard spawn.
+
+## Testing and Reproducible Runs
+
+After activating your Python environment, run the test suite:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The [saved verification record](results/member-a-verification.txt) contains
+**53 passing test methods** covering rules, sensing, map generation, keyboard
+controls, rendering, audio events and realtime scheduling. GUI/audio checks use
+SDL dummy drivers. In the Mac VS Code workspace, **Tasks: Run Test Task** runs
+the included environment test task.
+
+Start with a fixed random seed or a fixed map:
+
+```bash
+python -m src --seed 664
+python -m src --map maps/training.txt --waiting-guard
+```
+
+A seed reproduces the layout and guard random sequence; identical realtime
+outcomes also require the same timed player inputs.
+
+For the separate **legacy environment regression check**:
+
+```bash
+python -m src --headless
+```
+
+This scripted training-map route uses a stationary guard. It collects the chest
+at player action 13 and escapes at action 22. It checks environment rules and
+is not a realtime or guard-strategy performance benchmark.
+
+## Project Files and Documentation
 
 ```text
-src/
-├── contracts.py        # Shared: observation, action, and debug-data formats
-├── environment.py      # A: true state, game rules, and turn execution
-├── sensors.py          # A: vision and sound observations
-├── renderer.py         # A: Pygame display and overlays
-├── pathfinding.py      # B: A* navigation
-├── belief_tracker.py   # B: player-location probability updates
-└── guard_policy.py     # B: guard states and decisions
-maps/                   # A leads; both review
-tests/                  # Each member tests their modules; both test integration
-experiments/            # B leads; A helps validate scenarios
-results/                # Generated experiment outputs
+.vscode/          Mac VS Code launch and test-task configurations
+docs/             Project report, original proposal and development guide
+maps/             Fixed training, gallery and corridor maps
+results/          Saved verification output
+src/              Game environment, sensing, timing, guard and presentation
+tests/            Environment, sensing, map, GUI/audio and realtime checks
+requirements.txt  Game dependency
 ```
 
-### Shared responsibilities
+- [Project report (Word)](docs/CS664_Project_Xu_Annabella.docx)
+- [Original proposal (Word)](docs/Project%20Simple%20Proposal.docx)
+- [Development guide (Markdown)](docs/member-a-handoff.md): file ownership,
+  collaboration workflow, simulation parameters and policy interfaces.
 
-- Agree on game rules, turn order, capture timing, and interfaces before implementing separate modules.
-- Review each other's core code and verify that the guard cannot access hidden player information.
-- Integrate regularly, reproduce failures, and run the relevant tests after merging.
-- Define automated player policies together and compare three guards under the same sensing and movement rules: random patrol with chase on sight, rule-based investigation, and probabilistic search.
-- Jointly interpret results, document limitations, and ensure report claims match saved outputs.
-- Prepare the final report, project ZIP, setup instructions, and approximately ten-minute recorded demonstration. Both members should explain their contribution and understand the complete system.
+The Markdown documentation can be edited directly in VS Code or GitHub.
 
-## Parallel development workflow
+## Team
 
-1. **Agree on the contract.** Define observation fields, legal actions, return values, and the exact turn sequence in `contracts.py`. Observations may include the map, guard state, visible cells, the player position only when visible, and permitted sound evidence. Debug-only true state must remain separate from policy inputs.
-2. **Develop independently.** Member A uses a temporary guard that always waits. Member B uses small maps and simulated observations to test AI without the interface.
-3. **Integrate the smallest working loop early.** Make one player action and one guard action work together before adding belief updates and visualization.
-4. **Use separate branches.** For example, `feature/environment` and `feature/guard-ai`. Keep changes focused, review pull requests, and notify the other member before changing shared interfaces.
-5. **Add features incrementally.** Complete the playable baseline first, then probabilistic tracking, then batch experiments and presentation polish.
+- Annabella Xu
+- Xi Chen
 
-### Planned integration boundary
+## Known Limitations
 
-```python
-observation = environment.observe_guard()
-action = guard.choose_action(observation)
-environment.step_guard(action)
-```
-
-This snippet illustrates the proposed guard-side interface, not a complete game loop. Player actions and terminal checks are handled by the environment according to the agreed turn order. Guard visualization data should be exposed separately from the chosen action.
+The current guard is a demonstration policy using patrol and local greedy
+pursuit; it can oscillate near walls. Light and sound use simplified grid-based
+models. Map connectivity checks establish an initial route, rather than a
+guaranteed win against a moving guard.

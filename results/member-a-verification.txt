@@ -1,0 +1,61 @@
+test_chest_light_is_faint_distance_limited_and_brighter_up_close (test_detection_and_maze.DetectionTests.test_chest_light_is_faint_distance_limited_and_brighter_up_close) ... ok
+test_footstep_cutoff_loudness_and_direction (test_detection_and_maze.DetectionTests.test_footstep_cutoff_loudness_and_direction) ... ok
+test_only_successful_guard_moves_make_sound_and_collection_extinguishes_light (test_detection_and_maze.DetectionTests.test_only_successful_guard_moves_make_sound_and_collection_extinguishes_light) ... ok
+test_walls_weaken_light_around_corners_and_attenuate_sound (test_detection_and_maze.DetectionTests.test_walls_weaken_light_around_corners_and_attenuate_sound) ... ok
+test_demonstration_patrol_moves_legally_and_resets_with_seed (test_detection_and_maze.MazeTests.test_demonstration_patrol_moves_legally_and_resets_with_seed) ... ok
+test_generated_levels_have_connected_walls_no_blocks_and_guard_safe_routes (test_detection_and_maze.MazeTests.test_generated_levels_have_connected_walls_no_blocks_and_guard_safe_routes) ... ok
+test_seed_reproducibility_and_varied_layouts_and_spawns (test_detection_and_maze.MazeTests.test_seed_reproducibility_and_varied_layouts_and_spawns) ... ok
+test_small_supported_maze_and_rejected_dimensions (test_detection_and_maze.MazeTests.test_small_supported_maze_and_rejected_dimensions) ... ok
+test_escape_preempts_guard_action (test_environment.EnvironmentTests.test_escape_preempts_guard_action) ... ok
+test_escape_requires_artifact (test_environment.EnvironmentTests.test_escape_requires_artifact) ... ok
+test_guard_facing_changes_on_blocked_action_and_wait_retains_it (test_environment.EnvironmentTests.test_guard_facing_changes_on_blocked_action_and_wait_retains_it) ... ok
+test_guard_move_captures_player (test_environment.EnvironmentTests.test_guard_move_captures_player) ... ok
+test_invalid_action_leaves_state_unchanged (test_environment.EnvironmentTests.test_invalid_action_leaves_state_unchanged) ... ok
+test_noise_modes_and_no_stale_sound (test_environment.EnvironmentTests.test_noise_modes_and_no_stale_sound) ... ok
+test_observation_hides_unseen_player_and_has_no_true_state (test_environment.EnvironmentTests.test_observation_hides_unseen_player_and_has_no_true_state) ... ok
+test_policy_only_receives_contract_and_legal_actions (test_environment.EnvironmentTests.test_policy_only_receives_contract_and_legal_actions) ... ok
+test_reset_restores_everything (test_environment.EnvironmentTests.test_reset_restores_everything) ... ok
+test_run_cannot_skip_over_guard (test_environment.EnvironmentTests.test_run_cannot_skip_over_guard) ... ok
+test_run_collects_artifact_on_intermediate_cell (test_environment.EnvironmentTests.test_run_collects_artifact_on_intermediate_cell) ... ok
+test_run_stops_at_wall (test_environment.EnvironmentTests.test_run_stops_at_wall) ... ok
+test_turn_order_and_terminal_lock (test_environment.EnvironmentTests.test_turn_order_and_terminal_lock) ... ok
+test_visible_player_is_reported (test_environment.EnvironmentTests.test_visible_player_is_reported) ... ok
+test_walk_and_blocked_move_consume_one_turn (test_environment.EnvironmentTests.test_walk_and_blocked_move_consume_one_turn) ... ok
+test_grid_edges_are_not_walkable (test_environment.MapTests.test_grid_edges_are_not_walkable) ... ok
+test_invalid_maps (test_environment.MapTests.test_invalid_maps) ... ok
+test_shipped_maps_load_and_hide_spawn_markers (test_environment.MapTests.test_shipped_maps_load_and_hide_spawn_markers) ... ok
+test_cone_radius_and_facing (test_environment.SensorTests.test_cone_radius_and_facing) ... ok
+test_diagonal_cannot_peek_through_corner (test_environment.SensorTests.test_diagonal_cannot_peek_through_corner) ... ok
+test_player_diagonal_ring_includes_cells_next_to_walls (test_environment.SensorTests.test_player_diagonal_ring_includes_cells_next_to_walls) ... ok
+test_player_sees_exactly_one_ring_and_map_edges (test_environment.SensorTests.test_player_sees_exactly_one_ring_and_map_edges) ... ok
+test_sight_is_symmetric_and_stays_in_bounds (test_environment.SensorTests.test_sight_is_symmetric_and_stays_in_bounds) ... ok
+test_sound_radius_bands_and_silence (test_environment.SensorTests.test_sound_radius_bands_and_silence) ... ok
+test_sound_wall_detour_and_disconnection (test_environment.SensorTests.test_sound_wall_detour_and_disconnection) ... ok
+test_wall_blocks_cells_behind_it (test_environment.SensorTests.test_wall_blocks_cells_behind_it) ... ok
+test_audio_uses_distance_volume_deduplicates_turns_and_mutes (test_gui.GuiTests.test_audio_uses_distance_volume_deduplicates_turns_and_mutes) ... ok
+test_draw_all_maps_with_policy_debug_and_terminal_states (test_gui.GuiTests.test_draw_all_maps_with_policy_debug_and_terminal_states) ... ok
+test_focus_loss_pauses_clears_movement_and_p_resumes (test_gui.GuiTests.test_focus_loss_pauses_clears_movement_and_p_resumes) ... ok
+test_fog_hides_objectives_guard_debug_and_previously_visited_cells (test_gui.GuiTests.test_fog_hides_objectives_guard_debug_and_previously_visited_cells) ... ok
+test_keyboard_modes_help_restart_and_map_switch (test_gui.GuiTests.test_keyboard_modes_help_restart_and_map_switch) ... ok
+test_next_level_randomizes_and_retry_keeps_layout (test_gui.GuiTests.test_next_level_randomizes_and_retry_keeps_layout) ... ok
+test_physical_flashlight_and_red_warning_without_debug_reveal (test_gui.GuiTests.test_physical_flashlight_and_red_warning_without_debug_reveal) ... ok
+test_shift_toggle_alt_hold_and_key_release (test_gui.GuiTests.test_shift_toggle_alt_hold_and_key_release) ... ok
+test_detection_warning_and_demo_chase_use_only_last_seen_position (test_realtime.RealtimeTests.test_detection_warning_and_demo_chase_use_only_last_seen_position) ... ok
+test_guard_keeps_moving_when_player_is_idle (test_realtime.RealtimeTests.test_guard_keeps_moving_when_player_is_idle) ... ok
+test_guard_noise_has_independent_event_ids_and_expires (test_realtime.RealtimeTests.test_guard_noise_has_independent_event_ids_and_expires) ... ok
+test_long_stall_is_capped_and_invalid_time_rejected (test_realtime.RealtimeTests.test_long_stall_is_capped_and_invalid_time_rejected) ... ok
+test_pause_freezes_time_actors_and_cues_without_catchup (test_realtime.RealtimeTests.test_pause_freezes_time_actors_and_cues_without_catchup) ... ok
+test_pickup_and_escape_are_immediate_without_waiting_for_guard (test_realtime.RealtimeTests.test_pickup_and_escape_are_immediate_without_waiting_for_guard) ... ok
+test_player_noise_stays_at_emission_cell_then_expires (test_realtime.RealtimeTests.test_player_noise_stays_at_emission_cell_then_expires) ... ok
+test_run_cannot_cross_guard_or_wall_and_ended_game_freezes (test_realtime.RealtimeTests.test_run_cannot_cross_guard_or_wall_and_ended_game_freezes) ... ok
+test_seen_guard_acts_faster_than_patrol (test_realtime.RealtimeTests.test_seen_guard_acts_faster_than_patrol) ... ok
+test_sneak_walk_run_have_distinct_rates_and_run_is_one_cell_per_step (test_realtime.RealtimeTests.test_sneak_walk_run_have_distinct_rates_and_run_is_one_cell_per_step) ... ok
+test_speed_is_independent_of_render_frame_rate (test_realtime.RealtimeTests.test_speed_is_independent_of_render_frame_rate) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 1.168s
+
+OK
+Action 13: Artifact collected. Reach the exit!
+Action 22: Artifact secured. You escaped!
+Outcome: escaped; player actions: 22; artifact: True

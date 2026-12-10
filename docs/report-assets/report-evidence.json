@@ -1,0 +1,27 @@
+{
+  "as_of": "2026-12-09",
+  "snapshot": "local feature/environment working tree",
+  "report": "CS664_Project_Xu_Annabella.docx",
+  "files": {
+    "src/__init__.py": "369ac0550e4c4d52f648078b7ed5397dab2635bfc8b939f175ac978ecdd96e3e",
+    "src/__main__.py": "267f32f438ad159424300afbd8a5e2ffde641d2f92001fedaf83db9a769e5db2",
+    "src/audio.py": "53f0a95cf2fa5003caf568b9049f2d2546e108afb9df29fbb8bba8784d4e3b1c",
+    "src/contracts.py": "966e7b38e19099ea268b7c32aa6674387b23eb0411a36239bd0d33ebb483f324",
+    "src/demo_guard.py": "1a92d22c0eb84d8503681c5bd6383af54ea1625c8cba01b6d99f4d30ef07bc78",
+    "src/environment.py": "e7b690cb61c4c41fcd32eff0761ff90dc9c821976333ebf99ba6441d4845034e",
+    "src/maze.py": "268d6a7865f2cc2e62af9a6902c333f0b81de5a94d2783345b749236e1449cff",
+    "src/realtime.py": "c723957b39da0acab18ddae564701fa2c26f0d2f3f315e346ade87d2b66688e6",
+    "src/renderer.py": "5c3820a84a9332fcab60722440b9c140f1b31b6dd91f683e6f0f483d75097043",
+    "src/sensors.py": "7f7040b81806364745332bac363697d3d8f6b5f4b2c663ecad4c34b12e119fd8",
+    "src/stub_guard.py": "48cf7d524abfd4898166d1a2597e8e6c0232e844d19f458e4e3f4eb7cea7353a",
+    "tests/test_detection_and_maze.py": "a62ae3584f6a733ae4000084f0f5b968d76f355873694f95cbce37b4b14cc061",
+    "tests/test_environment.py": "0e7c44a2a28b0c6383db6babf3f70aea391810f5378815d9657c552d59950e7d",
+    "tests/test_gui.py": "c206d4bb949696f0c1a6fb09705f1c0046e59ff6fb42e8282a2f6b78ed0ba793",
+    "tests/test_realtime.py": "418f1ba6df0d74b9427dc60073087d7321f1ed56324ca752eca090430b4125ce",
+    "results/member-a-verification.txt": "13d4dab8b8203b5d6fdcc673136ab15bd44d072b218645af5be1460ac8b35a26",
+    "requirements.txt": "e7277bb5a0c03f2c4d5759ea2e139901be458794fbd8ff6194352ef9f39aba9d",
+    "docs/Project Simple Proposal.docx": "ab9d7f323ecf996fe9bd0fac8caeb1267aaf774ffa2d6832f941f45764cff53f",
+    "docs/member-a-handoff.md": "438b016079202620371550bd3ab0445f77ddc57f18c4170e9075225df7e5a537",
+    "docs/report-assets/spotted-warning.png": "0bb0b3a50805df5e9f480616b6e2e0efd0800cdcedf79a5c74ccd3e7f0a63df6"
+  }
+}

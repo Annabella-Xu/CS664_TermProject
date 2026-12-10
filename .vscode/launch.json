@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Museum Heist: play (random maze)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Museum Heist: environment smoke check",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src",
+      "args": ["--headless"],
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}
