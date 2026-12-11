@@ -8,6 +8,8 @@ import random
 from .contracts import Action, MoveMode, PlayerAction
 from .environment import Environment, Scenario
 from .stub_guard import WaitingGuard
+from .demo_guard import DemoPatrolGuard
+from .strategies import STRATEGIES, make_guard as make_ai_guard
 from .maze import generate_maze
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,17 +30,31 @@ def headless_demo(env: Environment):
     return env.state.outcome
 
 
+def select_guard(strategy, seed):
+    """Create a fresh policy for a new game, retry or generated maze."""
+    if strategy == "waiting":
+        return WaitingGuard()
+    if strategy == "demo":
+        return DemoPatrolGuard(seed)
+    return make_ai_guard(strategy, seed)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Museum Heist / realtime environment")
     parser.add_argument("--map", type=Path, help="Use a fixed map instead of a random maze")
-    parser.add_argument("--seed", type=int, help="Seed the maze and demonstration patrol")
-    parser.add_argument("--waiting-guard", action="store_true", help="Stationary test fixture")
+    parser.add_argument("--seed", type=int, help="Seed the maze and guard patrol")
+    guard_options = parser.add_mutually_exclusive_group()
+    guard_options.add_argument("--guard", choices=("demo",) + STRATEGIES,
+                               help="Guard strategy (default: demo)")
+    guard_options.add_argument("--waiting-guard", action="store_true", help="Stationary test fixture")
     parser.add_argument("--headless", action="store_true", help="Legacy scripted training-map check")
     parser.add_argument("--frames", type=int, default=0, help="Close after N frames for GUI verification")
     parser.add_argument("--snapshot", type=Path, help="Save first frame as a PNG")
     args = parser.parse_args()
     if args.frames < 0:
         parser.error("--frames must be nonnegative")
+    if args.headless and args.guard is not None:
+        parser.error("--headless uses the stationary legacy fixture; omit --guard")
     training = ROOT / "maps" / "training.txt"
     if args.headless and args.map and args.map.resolve() != training.resolve():
         parser.error("--headless scripted route requires the training map")
@@ -55,17 +71,23 @@ def main():
 
     import pygame
     from .audio import FootstepAudio
-    from .demo_guard import DemoPatrolGuard
     from .realtime import RealtimeGame
     from .renderer import Renderer
 
+    strategy = "waiting" if args.waiting_guard else (args.guard or "demo")
+
     def make_guard():
-        return WaitingGuard() if args.waiting_guard else DemoPatrolGuard(seed)
+        return select_guard(strategy, seed)
+
+    def make_renderer():
+        result = Renderer(env)
+        result.level, result.seed = level, seed
+        pygame.display.set_caption(f"Museum Heist | Guard: {strategy}")
+        return result
 
     guard = make_guard()
     game = RealtimeGame(env, guard)
-    renderer = Renderer(env)
-    renderer.level, renderer.seed = level, seed
+    renderer = make_renderer()
     audio = FootstepAudio()
     base_mode = MoveMode.WALK
     movement = {pygame.K_UP: Action.UP, pygame.K_w: Action.UP,
@@ -137,8 +159,7 @@ def main():
                         audio.reset()
                         pressed.clear()
                         directions.clear()
-                        renderer = Renderer(env)
-                        renderer.level, renderer.seed = level, seed
+                        renderer = make_renderer()
                         game.events = (f"New maze / Level {level}",)
                         seconds = 0
             mode = MoveMode.RUN if pressed & {pygame.K_LALT, pygame.K_RALT} else base_mode
