@@ -1,0 +1,13 @@
+player_mode,baseline,candidate,pairs,candidate_only_capture,baseline_only_capture,same_capture_status,capture_rate_difference_pp
+all,reactive,rule,300,36,7,257,9.666666666666666
+all,reactive,belief,300,31,3,266,9.333333333333334
+all,rule,belief,300,7,8,285,-0.3333333333333333
+sneak,reactive,rule,100,5,1,94,4.0
+sneak,reactive,belief,100,7,0,93,7.0
+sneak,rule,belief,100,3,0,97,3.0
+walk,reactive,rule,100,15,2,83,13.0
+walk,reactive,belief,100,11,1,88,10.0
+walk,rule,belief,100,1,4,95,-3.0
+run,reactive,rule,100,16,4,80,12.0
+run,reactive,belief,100,13,2,85,11.0
+run,rule,belief,100,3,4,93,-1.0
