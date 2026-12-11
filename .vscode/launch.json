@@ -16,10 +16,57 @@
       "type": "debugpy",
       "request": "launch",
       "module": "src",
-      "args": ["--headless"],
+      "args": [
+        "--headless"
+      ],
       "python": "${workspaceFolder}/.venv/bin/python",
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
+    },
+    {
+      "name": "Museum Heist: reactive (seed 664)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src",
+      "args": [
+        "--seed",
+        "664",
+        "--guard",
+        "reactive"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Museum Heist: rule (seed 664)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src",
+      "args": [
+        "--seed",
+        "664",
+        "--guard",
+        "rule"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Museum Heist: belief (seed 664)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "src",
+      "args": [
+        "--seed",
+        "664",
+        "--guard",
+        "belief"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
     }
   ]
 }

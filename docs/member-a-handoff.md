@@ -10,7 +10,7 @@ controls, gameplay and test commands.
 | Team member | Documented implementation contributions |
 | --- | --- |
 | Annabella Xu | Game environment, rules, perception, controls, renderer/audio, map fixtures, integration checks and project documentation |
-| Xi Chen | |
+| Xi Chen | A* navigation, guard state machine, probabilistic tracking, three strategy policies, CLI integration, automated simulation, experimental evaluation and AI report sections |
 
 The following table covers files present in this version of the project.
 
@@ -22,7 +22,10 @@ The following table covers files present in this version of the project.
 | `src/maze.py`, `maps/` | Annabella Xu | Seeded generated mazes and fixed map fixtures |
 | `src/renderer.py`, `src/audio.py` | Annabella Xu | Pygame presentation, flashlight/fog, warnings and footfalls |
 | `src/demo_guard.py`, `src/stub_guard.py` | Annabella Xu | Moving demonstration policy and stationary test fixture |
-| `tests/`, `results/member-a-verification.txt` | Annabella Xu | Rule, sensing, map, realtime and GUI/audio verification |
+| `tests/` (original four modules), `results/member-a-verification.txt` | Annabella Xu | Rule, sensing, map, realtime and GUI/audio verification |
+| `src/pathfinding.py`, `src/guard_policies.py`, `src/belief.py`, `src/strategies.py` | Xi Chen | AI decision policies and tracking |
+| `src/simulation.py`, `src/evaluation.py`, new AI tests and evaluation results | Xi Chen | Reproducible simulations, analysis and verification |
+| `src/__main__.py` (strategy selector only) | Xi Chen, integrated with Annabella Xu's entry point | CLI selection and policy reset |
 | `.vscode/`, project documentation | Annabella Xu | Mac launch/test tasks and written implementation documentation |
 
 ## Collaboration Workflow
@@ -123,6 +126,16 @@ lost, it retains the last seen cell for up to four seconds, or until reaching
 it. It receives no hidden-position updates. Its local greedy rule can oscillate
 near walls. `WaitingGuard` always waits and is used by controlled fixtures.
 
+## Integrated AI Strategies
+
+The entry point accepts `--guard reactive|rule|belief|demo`. The original demo
+remains the default. All three new policies consume only GuardObservation;
+the rule-based and probabilistic policies share A* navigation and four behavior
+states. Belief tracking uses approximate movement transitions, direct sightings,
+negative visual evidence and coarse sound weights. Reset recreates the policy.
+See the [evaluation notes](../results/guard_evaluation_notes.md) for the
+900-trial experiment, metrics and limitations.
+
 ## Perception and Feedback
 
 ### Vision and flashlight
@@ -195,6 +208,7 @@ A seed reproduces maze geometry and the demonstration policy's RNG. Matching
 realtime outcomes also requires the same timed inputs. Fixed simulation ticks
 support repeatable timing checks independently of rendering update frequency.
 
-- [Project report (Word)](CS664_Project_Xu_Annabella.docx)
+- [Combined project report (Word)](CS664_Project_Xu_Chen.docx)
+- [Original environment report (Word)](CS664_Project_Xu_Annabella.docx)
 - [Original proposal (Word)](Project%20Simple%20Proposal.docx)
-- [Report authoring source](tools/build_report.py)
+- [Original environment report authoring source](tools/build_report.py)
