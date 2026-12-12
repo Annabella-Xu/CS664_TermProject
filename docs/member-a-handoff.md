@@ -27,7 +27,7 @@ The following table covers files present in this version of the project.
 | `src/simulation.py`, `src/evaluation.py`, new AI tests and evaluation results | Xi Chen | Reproducible simulations, analysis and verification |
 | `src/__main__.py` (strategy selector only) | Xi Chen, integrated with Annabella Xu's entry point | CLI selection and policy reset |
 | `.vscode/` | Annabella Xu | Mac launch and test-task configurations |
-| Project report, proposal and README | Annabella Xu and Xi Chen | Annabella: gameplay, environment and testing sections; Xi: AI and results sections and final report integration |
+| Combined project report and README | Annabella Xu and Xi Chen | Annabella: gameplay, environment and testing sections; Xi: AI and results sections and final report integration |
 
 ## Collaboration Workflow
 
@@ -212,5 +212,4 @@ A seed reproduces maze geometry and the demonstration policy's RNG. Matching
 realtime outcomes also requires the same timed inputs. Fixed simulation ticks
 support repeatable timing checks independently of rendering update frequency.
 
-- [Combined project report (Word)](CS664_Project_Xu_Chen.docx)
-- [Project proposal (Word)](Project%20Simple%20Proposal.docx)
+- [Project report with proposal and writeup (Word)](CS664_Project_Xu_Chen.docx)

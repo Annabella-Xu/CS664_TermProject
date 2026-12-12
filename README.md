@@ -181,7 +181,7 @@ machine-dependent; the reference timings were measured on Linux, not Mac.
 
 ```text
 .vscode/          Mac VS Code launch and test-task configurations
-docs/             Project report, proposal and development guide
+docs/             Combined proposal/writeup, development guide and demo guide
 maps/             Fixed training, gallery and corridor maps
 results/          Saved verification output and experimental data
 src/              Game environment, sensing, timing, guard and presentation
@@ -189,8 +189,7 @@ tests/            Environment, AI, simulation, analysis and GUI checks
 requirements.txt  Game dependency
 ```
 
-- [Combined project report (Word)](docs/CS664_Project_Xu_Chen.docx)
-- [Project proposal (Word)](docs/Project%20Simple%20Proposal.docx)
+- [Project report with proposal and writeup (Word)](docs/CS664_Project_Xu_Chen.docx)
 - [Development guide (Markdown)](docs/member-a-handoff.md): file ownership,
   collaboration workflow, simulation parameters and policy interfaces.
 - [Demo guide](docs/member-b-demo.md): launch and presentation checklist.
