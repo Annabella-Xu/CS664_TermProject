@@ -1,4 +1,4 @@
-"""Provisional v1 integration contract. Review with member B before AI integration.
+"""Shared data contracts for the environment, guard policies and renderer.
 
 Coordinates are (x, y), origin at the upper left. Only GuardObservation is
 passed to a policy; GameState is reserved for the environment and renderer.

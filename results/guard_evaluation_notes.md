@@ -20,8 +20,10 @@ separate output directory if comparing another machine's timings.
 
 ## Design
 
-The pilot used seeds 664–693 (30 maze seeds); the formal evaluation uses
-694–793 inclusive. Each of the 100 seeds appears in all nine combinations
+The archived preliminary file `guard_trials.csv` contains 18 runs across seeds
+664 and 665. This small sample was used for preliminary verification.
+The formal evaluation uses seeds 694–793 inclusive and is archived separately
+in `guard_trials_900.csv`. Each of the 100 seeds appears in all nine combinations
 of three guard strategies and three player movement modes, giving 900 trials
 (300 per strategy, 100 per strategy-mode cell). The guard RNG uses the map
 seed. Each run creates a fresh environment and policy. A deterministic automated

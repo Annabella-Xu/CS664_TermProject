@@ -2,11 +2,10 @@
 
 ## Before presenting
 
-- Confirm the project branch and activate the working Python environment.
-  On Xi's Mac: `conda activate cs664-game`.
+- Activate the project's Python environment.
 - Run `python -m unittest discover -s tests -v` with Pygame installed.
-- In VS Code use **Python: Select Interpreter** to select cs664-game or the
-  project .venv. Choose an AI launch configuration under Run and Debug, or
+- In VS Code use **Python: Select Interpreter** to select the project .venv.
+  Choose an AI launch configuration under Run and Debug, or
   use the terminal commands below. Keep terminal commands as the fallback.
 - Run each game once before the presentation. Keep the two evaluation PNGs
   available locally even if the network is unavailable.

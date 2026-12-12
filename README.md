@@ -8,8 +8,8 @@ and nearby treasure-light cues.
 The game includes three AI guard strategies for comparison: reactive,
 rule-based (finite state machine and A*), and probabilistic (belief tracking,
 finite state machine and A*). All receive restricted observations rather than
-the player's hidden position. The original demonstration guard remains the
-default for backward compatibility.
+the player's hidden position. The rule-based guard is the default, so a normal
+launch demonstrates A* navigation and the guard state machine.
 
 ## Installation and Running
 
@@ -50,19 +50,17 @@ python -m src --seed 664 --guard belief
 | Strategy | Behavior |
 | --- | --- |
 | Reactive | Seeded patrol and local greedy pursuit only during direct sight |
-| Rule-based | Patrol, chase, investigate and search; A* and last-seen/sound memory |
+| Rule-based (default) | Patrol, chase, investigate and search; A* and last-seen/sound memory |
 | Probabilistic | A*, state machine and estimated player-position probabilities |
-| Demo (default) | Original demonstration guard with short last-seen memory |
+| Demo | Original demonstration guard with short last-seen memory |
 
 Use `--guard demo` to select the original policy explicitly. The window title
 identifies the selected strategy; F2 shows local policy debug information
 subject to player visibility. Resetting or generating a new maze recreates
 the selected guard policy.
 
-If using a Conda environment named `cs664-game`, run
-`conda activate cs664-game` before the commands. For the AI launch configurations,
-select that environment (or your project's virtual environment) as the Python
-interpreter in VS Code.
+For the AI launch configurations, select your project's Python environment
+using **Python: Select Interpreter** in VS Code.
 
 ## Controls
 
@@ -117,15 +115,16 @@ After activating your Python environment, run the test suite:
 python -m unittest discover -s tests -v
 ```
 
-The original [environment verification record](results/member-a-verification.txt) contains
-**53 passing test methods** covering rules, sensing, map generation, keyboard
-controls, rendering, audio events and realtime scheduling. GUI/audio checks use
-SDL dummy drivers. In the Mac VS Code workspace, **Tasks: Run Test Task** runs
-the included environment test task. Member B adds 62 test methods for A*,
-state transitions, belief updates, guard selection, simulation and evaluation
-(115 methods in total). The Linux core regression run passed 106 methods and
-skipped nine Pygame-dependent methods. Run the full suite with Pygame installed
-to verify the graphical integration on your machine.
+The complete suite passed **all 115 test methods on macOS, with no failures
+or skips**, using Python 3.12 and Pygame 2.6.1. The saved
+[full verification record](results/member-b-verification.txt) covers both
+environment and AI integration. GUI/audio checks use SDL dummy drivers.
+
+The original [environment verification record](results/member-a-verification.txt)
+contains 53 methods covering rules, sensing, map generation, keyboard controls,
+rendering, audio events and realtime scheduling. The remaining 62 methods cover
+A*, state transitions, belief updates, guard selection, simulation and evaluation.
+In the Mac VS Code workspace, **Tasks: Run Test Task** runs the included test task.
 
 Start with a fixed random seed or a fixed map:
 
@@ -182,7 +181,7 @@ machine-dependent; the reference timings were measured on Linux, not Mac.
 
 ```text
 .vscode/          Mac VS Code launch and test-task configurations
-docs/             Project report, original proposal and development guide
+docs/             Project report, proposal and development guide
 maps/             Fixed training, gallery and corridor maps
 results/          Saved verification output and experimental data
 src/              Game environment, sensing, timing, guard and presentation
@@ -191,8 +190,7 @@ requirements.txt  Game dependency
 ```
 
 - [Combined project report (Word)](docs/CS664_Project_Xu_Chen.docx)
-- [Original environment report (Word)](docs/CS664_Project_Xu_Annabella.docx)
-- [Original proposal (Word)](docs/Project%20Simple%20Proposal.docx)
+- [Project proposal (Word)](docs/Project%20Simple%20Proposal.docx)
 - [Development guide (Markdown)](docs/member-a-handoff.md): file ownership,
   collaboration workflow, simulation parameters and policy interfaces.
 - [Demo guide](docs/member-b-demo.md): launch and presentation checklist.

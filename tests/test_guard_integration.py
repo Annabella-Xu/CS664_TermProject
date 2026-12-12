@@ -33,6 +33,7 @@ class GuardIntegrationTests(unittest.TestCase):
         result = self.cli("--help")
         self.assertEqual(result.returncode, 0)
         self.assertIn("--guard {demo,reactive,rule,belief}", result.stdout)
+        self.assertIn("default: rule", result.stdout)
 
     def test_invalid_strategy(self):
         result = self.cli("--guard", "invalid")
@@ -57,7 +58,7 @@ class GuardIntegrationTests(unittest.TestCase):
         from unittest.mock import patch, Mock
         from src.__main__ import main
 
-        for name in ("reactive", "rule", "belief"):
+        for name in (None, "demo", "reactive", "rule", "belief"):
             with self.subTest(strategy=name):
                 clock = Mock()
                 clock.tick.return_value = 100
@@ -70,13 +71,15 @@ class GuardIntegrationTests(unittest.TestCase):
 
                 batches = [[], [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_r)],
                            [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_m)]]
-                args = ["museum", "--seed", "664", "--guard", name, "--frames", "3"]
+                args = ["museum", "--seed", "664", "--frames", "3"]
+                if name is not None:
+                    args.extend(["--guard", name])
                 with patch.object(sys, "argv", args), \
                         patch("pygame.time.Clock", return_value=clock), \
                         patch("pygame.event.get", side_effect=batches), \
                         patch("src.__main__.select_guard", side_effect=record):
                     self.assertEqual(main(), 0)
-                self.assertEqual([p[0] for p in policies], [name] * 3)
+                self.assertEqual([p[0] for p in policies], [name or "rule"] * 3)
                 self.assertEqual(policies[0][1], policies[1][1])
                 self.assertNotEqual(policies[1][1], policies[2][1])
                 self.assertEqual(len({id(p[2]) for p in policies}), 3)

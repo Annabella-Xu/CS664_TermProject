@@ -30,7 +30,7 @@ class Renderer:
         self.width = max(1000, self.map_width + 340)
         self.height = max(760, self.map_height + 152)
         self.screen = pygame.display.set_mode((self.width, self.height))
-        pygame.display.set_caption("Museum Heist | Member A environment")
+        pygame.display.set_caption("Museum Heist")
         self.font = pygame.font.SysFont("Helvetica", 18)
         self.small = pygame.font.SysFont("Helvetica", 15)
         self.title = pygame.font.SysFont("Helvetica", 32, bold=True)
@@ -122,7 +122,7 @@ class Renderer:
         self.text(f"Artifact  {'COLLECTED' if state.has_artifact else 'IN GALLERY'}", (sx, 197))
         self.text(f"Movement  {mode.value.upper()}", (sx, 229), CYAN)
         self.text("GUARD / ACTIVE", (sx, 287), GOLD)
-        self.text("Realtime / demonstration AI", (sx, 315), MUTED, self.small)
+        self.text("Realtime / limited perception", (sx, 315), MUTED, self.small)
         self.text("Player sight  1 TILE RING", (sx, 347), CYAN)
         self.text("Flashlight  5 TILE CONE", (sx, 379), MUTED)
         if self.show_debug:

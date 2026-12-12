@@ -1,4 +1,4 @@
-"""Member A's integration fixture, not an AI implementation or evaluation baseline."""
+"""Stationary guard fixture for controlled environment checks."""
 from .contracts import Action, GuardDebugData, GuardObservation
 
 

@@ -9,8 +9,8 @@ controls, gameplay and test commands.
 
 | Team member | Documented implementation contributions |
 | --- | --- |
-| Annabella Xu | Game environment, rules, perception, controls, renderer/audio, map fixtures, integration checks and project documentation |
-| Xi Chen | A* navigation, guard state machine, probabilistic tracking, three strategy policies, CLI integration, automated simulation, experimental evaluation and AI report sections |
+| Annabella Xu | Game environment and rules, real-time scheduling, vision and sound, controls, rendering and audio, random maze generation, fixed maps, environment/integration tests, and the report's gameplay, environment and testing sections. |
+| Xi Chen | A* pathfinding, guard state machine, probabilistic tracking, strategy selection, automated simulations, AI/integration tests, experimental evaluation, the report's AI and results sections, and integration of the final report. |
 
 The following table covers files present in this version of the project.
 
@@ -26,12 +26,13 @@ The following table covers files present in this version of the project.
 | `src/pathfinding.py`, `src/guard_policies.py`, `src/belief.py`, `src/strategies.py` | Xi Chen | AI decision policies and tracking |
 | `src/simulation.py`, `src/evaluation.py`, new AI tests and evaluation results | Xi Chen | Reproducible simulations, analysis and verification |
 | `src/__main__.py` (strategy selector only) | Xi Chen, integrated with Annabella Xu's entry point | CLI selection and policy reset |
-| `.vscode/`, project documentation | Annabella Xu | Mac launch/test tasks and written implementation documentation |
+| `.vscode/` | Annabella Xu | Mac launch and test-task configurations |
+| Project report, proposal and README | Annabella Xu and Xi Chen | Annabella: gameplay, environment and testing sections; Xi: AI and results sections and final report integration |
 
 ## Collaboration Workflow
 
-1. Use separate branches for independent changes. The environment work is on
-   `feature/environment`.
+1. Start from the latest `main`, which contains the integrated environment and
+   guard AI.
 2. Coordinate edits to `contracts.py`, `environment.py` and `realtime.py` between
    Annabella Xu and Xi Chen before changing fields, timing or capture semantics.
 3. Keep changes focused on the relevant modules. Use the stationary guard and
@@ -128,8 +129,9 @@ near walls. `WaitingGuard` always waits and is used by controlled fixtures.
 
 ## Integrated AI Strategies
 
-The entry point accepts `--guard reactive|rule|belief|demo`. The original demo
-remains the default. All three new policies consume only GuardObservation;
+The entry point accepts `--guard reactive|rule|belief|demo`. The rule-based
+guard is the default; the original demo remains explicitly selectable.
+All three AI policies consume only GuardObservation;
 the rule-based and probabilistic policies share A* navigation and four behavior
 states. Belief tracking uses approximate movement transitions, direct sightings,
 negative visual evidence and coarse sound weights. Reset recreates the policy.
@@ -195,7 +197,9 @@ clears held keys. See the README for the complete control table.
 ## Verification and Documentation
 
 Run `python -m unittest discover -s tests -v` from the repository root using
-the game environment. The saved record in
+the game environment. All 115 methods passed on macOS with no failures or skips;
+see the [full verification record](../results/member-b-verification.txt).
+The original record in
 [results/member-a-verification.txt](../results/member-a-verification.txt)
 contains 53 passing test methods. Core rule/scheduler checks use the standard
 library; optional GUI/audio checks use Pygame with SDL dummy drivers.
@@ -209,6 +213,4 @@ realtime outcomes also requires the same timed inputs. Fixed simulation ticks
 support repeatable timing checks independently of rendering update frequency.
 
 - [Combined project report (Word)](CS664_Project_Xu_Chen.docx)
-- [Original environment report (Word)](CS664_Project_Xu_Annabella.docx)
-- [Original proposal (Word)](Project%20Simple%20Proposal.docx)
-- [Original environment report authoring source](tools/build_report.py)
+- [Project proposal (Word)](Project%20Simple%20Proposal.docx)

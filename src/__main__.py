@@ -45,7 +45,7 @@ def main():
     parser.add_argument("--seed", type=int, help="Seed the maze and guard patrol")
     guard_options = parser.add_mutually_exclusive_group()
     guard_options.add_argument("--guard", choices=("demo",) + STRATEGIES,
-                               help="Guard strategy (default: demo)")
+                               help="Guard strategy (default: rule)")
     guard_options.add_argument("--waiting-guard", action="store_true", help="Stationary test fixture")
     parser.add_argument("--headless", action="store_true", help="Legacy scripted training-map check")
     parser.add_argument("--frames", type=int, default=0, help="Close after N frames for GUI verification")
@@ -74,7 +74,7 @@ def main():
     from .realtime import RealtimeGame
     from .renderer import Renderer
 
-    strategy = "waiting" if args.waiting_guard else (args.guard or "demo")
+    strategy = "waiting" if args.waiting_guard else (args.guard or "rule")
 
     def make_guard():
         return select_guard(strategy, seed)
