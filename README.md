@@ -14,7 +14,9 @@ launch demonstrates A* navigation and the guard state machine.
 ## Installation and Running
 
 Requires **Python 3.10 or later** (Python 3.12 recommended for Pygame 2.6.1). Pygame 2.6.1 is listed in
-[requirements.txt](requirements.txt). Run these commands from the repository root.
+[requirements.txt](requirements.txt). Both team members used Macs for project development,
+documentation and recording preparation. The commands below cover macOS and Windows;
+Windows has not been verified on a physical Windows machine. Run all commands from the repository root.
 
 ### macOS / Linux
 
@@ -35,7 +37,18 @@ py -3 -m venv .venv
 
 In the current Mac VS Code workspace, select **Run and Debug > Museum Heist:
 play (random maze)**. The included launch configurations use
-`.venv/bin/python`; use your environment's Python executable on other platforms.
+`.venv/bin/python`. On Windows, use the PowerShell commands above instead of
+these Mac launch entries. No virtual environment is included in the submission;
+create a new one on your own machine.
+
+The Windows commands call the environment directly, so activation is not required.
+For all later examples that begin with `python`, Windows users should replace
+`python` with `.\.venv\Scripts\python.exe`, keeping the remaining arguments.
+For example, run the test suite in PowerShell with:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
 ### Guard strategies
 
@@ -68,7 +81,7 @@ using **Python: Select Interpreter** in VS Code.
 | --- | --- |
 | Hold arrow keys / WASD | Move in a cardinal direction |
 | Press Shift | Toggle sneak / walk |
-| Hold Option (Alt) + a direction | Run; release Option/Alt to restore sneak/walk |
+| macOS: hold Option (⌥) + a direction; Windows: hold Alt + a direction | Run; release Option/Alt to restore sneak/walk |
 | P | Pause / resume |
 | H | Open / close help; help pauses the game |
 | V | Mute / unmute footsteps; visual cues remain |
@@ -79,7 +92,10 @@ using **Python: Select Interpreter** in VS Code.
 | F2 | Toggle policy debug information |
 | Escape | Quit |
 
-On a Mac, **Option (⌥) is Alt**. The guard keeps moving when the player is idle.
+Use **Option (⌥) on macOS** and **Alt on Windows** to run. All other controls
+listed above are the same on both platforms. On Mac keyboards that use the top
+row for system controls, hold **fn** with F1 or F2 if needed.
+The guard keeps moving when the player is idle.
 Losing window focus automatically pauses the game and clears held movement
 keys. Press **P** to resume. Retrying or changing maps also clears held keys.
 
